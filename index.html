@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تركي — أبني للعربية ما تستحقه</title>
-<meta name="description" content="خمسة منتجات عربية حيّة في المتصفح، وطموح أكبر: أن يجد كل متعلّم عربي أداته بلغته، من الصفر إلى الاحتراف.">
+<meta name="description" content="ستة مواقع عربية وثلاثة تطبيقات على App Store، وطموح أكبر: أن يجد كل متعلّم عربي أداته بلغته، من الخطوة الأولى إلى الإتقان.">
 <meta name="theme-color" content="#050505">
 <meta property="og:title" content="تركي — أبني للعربية ما تستحقه">
-<meta property="og:description" content="خمسة منتجات عربية حيّة في المتصفح، والقادم أكبر.">
+<meta property="og:description" content="ستة مواقع عربية وثلاثة تطبيقات على App Store، والقادم أكبر.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turki-portfolio-ivory.vercel.app/">
 <meta property="og:image" content="https://turki-portfolio-ivory.vercel.app/assets/og.jpg">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@nevermind_turki">
 <meta name="twitter:title" content="تركي — أبني للعربية ما تستحقه">
-<meta name="twitter:description" content="خمسة أعمال عربية حيّة في المتصفح، والطريق أطول.">
+<meta name="twitter:description" content="ستة مواقع عربية وثلاثة تطبيقات على App Store، والطريق في أوله.">
 <meta name="twitter:image" content="https://turki-portfolio-ivory.vercel.app/assets/og.jpg">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/thmanyah-serif-display-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +43,7 @@
 </script>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main" data-i18n="ui.skip">تخطَّ إلى المحتوى</a>
 <div class="top-veil" aria-hidden="true"></div>
 
@@ -81,237 +82,484 @@
 </nav>
 
 <main id="main" tabindex="-1">
-  <div class="layout">
-    <div class="column">
 
-      <section class="hero">
+  <section class="hero-band">
+    <div class="shell hero-shell">
+      <div class="hero">
         <div class="wordmark" data-reveal style="--reveal-delay:0ms">
           <img src="assets/mark.svg" alt="" width="40" height="40">
           <span data-i18n="brand.name">تركي</span>
         </div>
-        <p class="hero-kicker" data-reveal style="--reveal-delay:60ms"><i aria-hidden="true"></i><span data-i18n="hero.kicker">خمسة أعمال حيّة، والطريق أطول</span></p>
+        <p class="hero-kicker" data-reveal style="--reveal-delay:60ms"><i aria-hidden="true"></i><span data-i18n="hero.kicker">ستة مواقع وثلاثة تطبيقات، والطريق في أوله</span></p>
         <h1 data-reveal style="--reveal-delay:120ms" data-i18n="hero.title">أبني للعربية <em>ما تستحقه</em>.</h1>
         <p class="hero-for" data-reveal style="--reveal-delay:320ms" aria-hidden="true">
           <span data-i18n="hero.for">من أجل</span>
           <span class="rotator" id="rotator"><span class="rotator-word is-on">المتعلّم الطموح</span></span>
         </p>
-        <p class="lede" data-reveal style="--reveal-delay:440ms" data-i18n="hero.lede">كل أداة هنا بدأت سؤالًا لم أجد له جوابًا بالعربية، فكتبتُ الجواب بنفسي. خمسة أعمال تعمل في المتصفح اليوم، وهي السطر الأول من الحكاية، لا آخرها.</p>
+        <p class="lede" data-reveal style="--reveal-delay:440ms" data-i18n="hero.lede">كل منتج هنا وُلد من حاجةٍ لم أجد لها أداةً عربيةً تليق بها، فبنيتها بنفسي. ستة مواقع وثلاثة تطبيقات على App Store اليوم — وهي مطلعُ الحكاية لا ختامها.</p>
         <div class="actions" data-reveal style="--reveal-delay:540ms">
-          <a class="buy" href="#p-qudrah" data-i18n="hero.cta1">ابدأ بالأعمال</a>
-          <a class="ghost" href="#vision"><span data-i18n="hero.cta2">الفلسفة</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="buy" href="#apps" data-i18n="hero.cta1">تصفّح الأعمال</a>
+          <a class="ghost" href="#websites"><span data-i18n="hero.ctaWeb">مواقع الويب</span></a>
+          <a class="ghost" href="#vision"><span data-i18n="hero.cta2">الرؤية</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </section>
-
-      <section class="project" data-project="0" id="p-qudrah">
-        <p class="eyebrow project-eyebrow" data-reveal>
-          <span class="project-num" aria-hidden="true"></span>
-          <span data-i18n="proj.1.kicker">تدريب · ويب</span>
-        </p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.1.title">قُدرة، <em>محاكاة تشبه القاعة</em></h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.1.body">بنك أسئلة للقدرات يشرح الخطأ قبل أن يكشف الصواب، ثم محاكاة كاملة بمؤقّتها وضغطها، كي لا تكون القاعة أول لقاء.</p>
-        <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
-          <a class="visit" href="https://www.iqudrah.com/" target="_blank" rel="noopener">
-            <span data-i18n="proj.1.cta">افتح قُدرة</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="project-url mono" href="https://www.iqudrah.com/" target="_blank" rel="noopener" dir="ltr" lang="en">iqudrah.com</a>
-        </div>
-        <div class="project-shot" data-reveal aria-hidden="true">
-          <img src="assets/projects/qudrah.jpg" alt="" width="1000" height="872" loading="lazy">
-        </div>
-      </section>
-
-      <section class="project" data-project="1" id="p-alc">
-        <p class="eyebrow project-eyebrow" data-reveal>
-          <span class="project-num" aria-hidden="true"></span>
-          <span data-i18n="proj.2.kicker">منصة · تعلّم</span>
-        </p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.2.title">رحلة ALC، <em>الإنجليزية كما تُدرَّس</em></h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.2.body">منهج ALC كاملًا في المتصفح: ثلاثون كتابًا، وخمسة آلاف كلمة بنطقها وأمثلتها، وبطاقات مراجعة تعيد كل كلمة إلى درسها.</p>
-        <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
-          <a class="visit" href="https://alcjourney.com/" target="_blank" rel="noopener">
-            <span data-i18n="proj.2.cta">افتح رحلة ALC</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="project-url mono" href="https://alcjourney.com/" target="_blank" rel="noopener" dir="ltr" lang="en">alcjourney.com</a>
-        </div>
-        <div class="project-shot" data-reveal aria-hidden="true">
-          <img src="assets/projects/alc.jpg" alt="" width="1000" height="703" loading="lazy">
-        </div>
-      </section>
-
-      <section class="project" data-project="2" id="p-pdf">
-        <p class="eyebrow project-eyebrow" data-reveal>
-          <span class="project-num" aria-hidden="true"></span>
-          <span data-i18n="proj.3.kicker">أدوات · ويب</span>
-        </p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.3.title">قارئ PDF، <em>النص حرًّا من ملفه</em></h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.3.body">يستخرج النص والجداول من ملفات PDF العربية والإنجليزية، ويعيدها قابلة للتحرير والتصدير، دون أن تغادر المتصفح.</p>
-        <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
-          <a class="visit" href="https://pdfreader-alpha.vercel.app/" target="_blank" rel="noopener">
-            <span data-i18n="proj.3.cta">افتح قارئ PDF</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="project-url mono" href="https://pdfreader-alpha.vercel.app/" target="_blank" rel="noopener" dir="ltr" lang="en">pdfreader-alpha.vercel.app</a>
-        </div>
-        <div class="project-shot" data-reveal aria-hidden="true">
-          <img src="assets/projects/pdfreader.jpg" alt="" width="1000" height="879" loading="lazy">
-        </div>
-      </section>
-
-      <section class="project" data-project="3" id="p-aia2z">
-        <p class="eyebrow project-eyebrow" data-reveal>
-          <span class="project-num" aria-hidden="true"></span>
-          <span data-i18n="proj.4.kicker">منهج · ذكاء اصطناعي</span>
-        </p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.4.title">هندسة الذكاء الاصطناعي، <em>من الصفر فعلًا</em></h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.4.body">٥٠٣ دروس متتابعة، تبدأ من الحرف الأول وتنتهي بنموذج تدرّبه وتختبره بيدك، بشرح عربي وتجارب تعمل داخل الصفحة.</p>
-        <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
-          <a class="visit" href="https://ai-a2z.dev/" target="_blank" rel="noopener">
-            <span data-i18n="proj.4.cta">افتح المنهج</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="project-url mono" href="https://ai-a2z.dev/" target="_blank" rel="noopener" dir="ltr" lang="en">ai-a2z.dev</a>
-        </div>
-        <div class="project-shot" data-reveal aria-hidden="true">
-          <img src="assets/projects/aia2z.jpg" alt="" width="1000" height="872" loading="lazy">
-        </div>
-      </section>
-
-      <section class="project" data-project="4" id="p-python">
-        <p class="eyebrow project-eyebrow" data-reveal>
-          <span class="project-num" aria-hidden="true"></span>
-          <span data-i18n="proj.5.kicker">منهج · بايثون</span>
-        </p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.5.title">بايثون أكاديمي، <em>الكود من أول سطر</em></h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.5.body">ست وحدات و٣٦ درسًا في Programming for Data Science، بشرح عربي و١٦ تحدي كود يُصحَّح داخل المتصفح.</p>
-        <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
-          <a class="visit" href="https://turkihanan1-arch.github.io/python-academy-605/" target="_blank" rel="noopener">
-            <span data-i18n="proj.5.cta">افتح بايثون أكاديمي</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="project-url mono" href="https://turkihanan1-arch.github.io/python-academy-605/" target="_blank" rel="noopener" dir="ltr" lang="en">python-academy-605</a>
-        </div>
-        <div class="project-shot" data-reveal aria-hidden="true">
-          <img src="assets/projects/python.jpg" alt="" width="1000" height="872" loading="lazy">
-        </div>
-      </section>
-
+      </div>
     </div>
+  </section>
 
-    <div class="rail-column">
-      <div class="rail">
-        <div class="mac" data-reveal="from-right" style="--reveal-delay:200ms">
-          <div class="mac-screen">
+  <section class="mobile-apps" id="apps" aria-labelledby="apps-title">
+    <div class="shell">
+      <div class="apps-head">
+        <p class="eyebrow" data-reveal data-i18n="apps.eyebrow">تطبيقات الجوال · App Store</p>
+        <h2 id="apps-title" class="apps-title" data-reveal style="--reveal-delay:80ms" data-i18n="apps.title">ثلاثة تطبيقات، <em>في جيبك كل يوم</em>.</h2>
+        <p class="lede" data-reveal style="--reveal-delay:180ms" data-i18n="apps.lede">تطبيقات iPhone أصيلة مبنية بـ SwiftUI، صُمّمت بالعربية أولًا لتعمل بسلاسة على جهازك، ومتاحة الآن على App Store.</p>
+      </div>
 
-            <div class="screen-stack" id="screenStack" aria-hidden="true">
-              <figure class="screen is-on" data-screen="0">
-                <img src="assets/projects/screen-qudrah.jpg" alt="" width="1280" height="1422" loading="lazy">
-              </figure>
-              <figure class="screen" data-screen="1">
-                <img src="assets/projects/screen-alc.jpg" alt="" width="1280" height="1422" loading="lazy">
-              </figure>
-              <figure class="screen" data-screen="2">
-                <img src="assets/projects/screen-pdf.jpg" alt="" width="1280" height="1422" loading="lazy">
-              </figure>
-              <figure class="screen" data-screen="3">
-                <img src="assets/projects/screen-aia2z.jpg" alt="" width="1280" height="1422" loading="lazy">
-              </figure>
-              <figure class="screen" data-screen="4">
-                <img src="assets/projects/screen-python.jpg" alt="" width="1280" height="1422" loading="lazy">
-              </figure>
-            </div>
+      <div class="apps-grid">
 
-            <div class="screen-shade" aria-hidden="true"></div>
-
-            <div class="mac-menubar" aria-hidden="true">
-              <img src="assets/mark.svg" alt="" width="15" height="15">
-              <b data-i18n="brand.name">تركي</b>
-              <span data-i18n="mac.menu1">ملف</span>
-              <span data-i18n="mac.menu2">تحرير</span>
-              <span data-i18n="mac.menu3">عرض</span>
-              <span data-i18n="mac.menu4">نافذة</span>
-              <span data-i18n="mac.menu5">مساعدة</span>
-              <span class="menubar-live"><i aria-hidden="true"></i><span data-i18n="mac.live">متاح لفتحتين</span></span>
-              <span class="menubar-clock mono" id="menuClock">--:--</span>
-            </div>
-
-            <a class="screen-tab" id="screenTab" href="https://www.iqudrah.com/" target="_blank" rel="noopener" aria-label="افتح iqudrah.com في تبويب جديد" title="iqudrah.com">
-              <span class="screen-tab-dot" aria-hidden="true"></span>
-              <span class="screen-tab-domain mono" id="screenDomain" dir="ltr" lang="en">iqudrah.com</span>
-              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-
-            <div class="mac-dock">
-              <div class="dock-stack">
-                <nav class="dock" id="dock" aria-label="أعمال تركي" data-i18n-aria="dock.nav">
-                  <a class="app is-active" href="#p-qudrah" data-project="0" aria-current="true" aria-label="قُدرة — انتقل إلى القسم" data-i18n-aria="proj.1.nav">
-                    <span class="app-icon"><img src="assets/icons/qudrah.png" alt="" width="54" height="54"></span>
-                    <span class="app-name" data-i18n="p1.name">قُدرة</span>
-                    <i class="app-dot" aria-hidden="true"></i>
-                  </a>
-                  <a class="app" href="#p-alc" data-project="1" aria-label="رحلة ALC — انتقل إلى القسم" data-i18n-aria="proj.2.nav">
-                    <span class="app-icon"><img src="assets/icons/alc.png" alt="" width="54" height="54"></span>
-                    <span class="app-name" data-i18n="p2.name">رحلة ALC</span>
-                    <i class="app-dot" aria-hidden="true"></i>
-                  </a>
-                  <a class="app" href="#p-pdf" data-project="2" aria-label="قارئ PDF — انتقل إلى القسم" data-i18n-aria="proj.3.nav">
-                    <span class="app-icon"><img src="assets/icons/pdf.png" alt="" width="54" height="54"></span>
-                    <span class="app-name" data-i18n="p3.name">قارئ PDF</span>
-                    <i class="app-dot" aria-hidden="true"></i>
-                  </a>
-                  <a class="app" href="#p-aia2z" data-project="3" aria-label="هندسة الذكاء الاصطناعي — انتقل إلى القسم" data-i18n-aria="proj.4.nav">
-                    <span class="app-icon"><img src="assets/icons/aia2z.svg?v=2" alt="" width="54" height="54"></span>
-                    <span class="app-name" data-i18n="p4.name">هندسة الذكاء الاصطناعي</span>
-                    <i class="app-dot" aria-hidden="true"></i>
-                  </a>
-                  <a class="app" href="#p-python" data-project="4" aria-label="بايثون أكاديمي — انتقل إلى القسم" data-i18n-aria="proj.5.nav">
-                    <span class="app-icon"><img src="assets/icons/python.svg?v=2" alt="" width="54" height="54"></span>
-                    <span class="app-name" data-i18n="p5.name">بايثون أكاديمي</span>
-                    <i class="app-dot" aria-hidden="true"></i>
-                  </a>
-                </nav>
-
-                <div class="handle-footprint">
-                  <button class="handle" type="button" id="handle" data-i18n-aria="ui.langAria" aria-label="Switch to English">
-                    <svg class="handle-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <circle cx="12" cy="12" r="9"/>
-                      <path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/>
-                    </svg>
-                  </button>
-                </div>
+        <article class="app-card" data-reveal style="--card-accent:#2dd4bf;--reveal-delay:80ms">
+          <div class="app-card__stage">
+            <div class="app-card__glow" aria-hidden="true"></div>
+            <button type="button" class="phone-trigger" data-lightbox-app="azm" aria-label="معاينة لقطات تطبيق عزم" data-i18n-aria="app.azm.previewAria">
+              <div class="phone-frame">
+                <img src="assets/apps/azm-1.webp" alt="" width="777" height="1688" loading="lazy">
+              </div>
+              <span class="phone-zoom" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                <span data-i18n="ui.shots3">٣ لقطات</span>
+              </span>
+            </button>
+          </div>
+          <div class="app-card__body">
+            <div class="app-card__meta">
+              <img class="app-card__icon" src="assets/apps/azm-icon.webp" alt="" width="46" height="46" loading="lazy">
+              <div>
+                <h3 data-i18n="app.azm.title">عزم</h3>
+                <p class="app-card__sub" data-i18n="app.azm.sub">تمارين القوة والتغذية</p>
               </div>
             </div>
+            <p class="app-card__desc" data-i18n="app.azm.body">يعرف ما ستحمله اليوم قبل أن تسأل: حصتك جاهزة بأوزانها وإحمائها، ومؤقّت راحة ينطلق بنقرة مع ويدجت وLive Activity وربط كامل مع Apple Health.</p>
+            <div class="app-card__chips">
+              <span data-i18n="app.azm.c1">SwiftUI</span>
+              <span data-i18n="app.azm.c2">Apple Health</span>
+              <span data-i18n="app.azm.c3">Live Activity</span>
+            </div>
+            <div class="app-card__actions">
+              <a class="store-btn" href="https://apps.apple.com/sa/app/id6840415066" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
+                <span data-i18n="app.storeCta">App Store</span>
+              </a>
+              <a class="repo-btn" href="https://github.com/TurkiHassan/azm" target="_blank" rel="noopener" aria-label="GitHub — عزم" title="GitHub">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-1.9c-3.13.68-3.79-1.5-3.79-1.5-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
 
+        <article class="app-card" data-reveal style="--card-accent:#10b981;--reveal-delay:160ms">
+          <div class="app-card__stage">
+            <div class="app-card__glow" aria-hidden="true"></div>
+            <button type="button" class="phone-trigger" data-lightbox-app="alc" aria-label="معاينة لقطات تطبيق ALC" data-i18n-aria="app.alc.previewAria">
+              <div class="phone-frame">
+                <img src="assets/apps/alc-1.webp" alt="" width="622" height="1150" loading="lazy">
+              </div>
+              <span class="phone-zoom" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                <span data-i18n="ui.shots3">٣ لقطات</span>
+              </span>
+            </button>
+          </div>
+          <div class="app-card__body">
+            <div class="app-card__meta">
+              <img class="app-card__icon" src="assets/apps/alc-icon.webp" alt="" width="46" height="46" loading="lazy">
+              <div>
+                <h3 data-i18n="app.alc.title">ALC</h3>
+                <p class="app-card__sub" data-i18n="app.alc.sub">المنهج والبودكاست في تطبيق واحد</p>
+              </div>
+            </div>
+            <p class="app-card__desc" data-i18n="app.alc.body">يجمع منهج ALC كاملًا مع بطاقات المراجعة المتباعدة وحلقات البودكاست المصاحبة لكل درس، لتتعلّم وتستمع في أي وقت حتى دون إنترنت.</p>
+            <div class="app-card__chips">
+              <span data-i18n="app.alc.c1">٣٠ كتابًا</span>
+              <span data-i18n="app.alc.c2">بودكاست مصاحب</span>
+              <span data-i18n="app.alc.c3">يعمل بلا إنترنت</span>
+            </div>
+            <div class="app-card__actions">
+              <a class="store-btn" href="https://apps.apple.com/sa/app/alc/id6797230471" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
+                <span data-i18n="app.storeCta">App Store</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-reveal style="--card-accent:#d97706;--reveal-delay:240ms">
+          <div class="app-card__stage">
+            <div class="app-card__glow" aria-hidden="true"></div>
+            <button type="button" class="phone-trigger" data-lightbox-app="pdf" aria-label="معاينة لقطات تطبيق مستخرج PDF" data-i18n-aria="app.pdf.previewAria">
+              <div class="phone-frame">
+                <img src="assets/apps/pdf-1.webp" alt="" width="780" height="1688" loading="lazy">
+              </div>
+              <span class="phone-zoom" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                <span data-i18n="ui.shots3">٣ لقطات</span>
+              </span>
+            </button>
+          </div>
+          <div class="app-card__body">
+            <div class="app-card__meta">
+              <img class="app-card__icon" src="assets/apps/pdf-icon.webp" alt="" width="46" height="46" loading="lazy">
+              <div>
+                <h3 data-i18n="app.pdf.title">مستخرج PDF</h3>
+                <p class="app-card__sub" data-i18n="app.pdf.sub">نصوص وجداول قابلة للتحرير</p>
+              </div>
+            </div>
+            <p class="app-card__desc" data-i18n="app.pdf.body">يحوّل مستندات PDF العربية والإنجليزية والصفحات المصوّرة إلى نص منظّم قابل للبحث والتحرير والتصدير بصيغة Markdown أو نص منسّق، مع أدوات دمج وتقسيم سريعة.</p>
+            <div class="app-card__chips">
+              <span data-i18n="app.pdf.c1">عربي وإنجليزي</span>
+              <span data-i18n="app.pdf.c2">Markdown</span>
+              <span data-i18n="app.pdf.c3">دمج وتقسيم</span>
+            </div>
+            <div class="app-card__actions">
+              <a class="store-btn" href="https://apps.apple.com/sa/app/id6803495052" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
+                <span data-i18n="app.storeCta">App Store</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="web-works" id="websites" aria-labelledby="web-title">
+    <div class="layout">
+      <div class="column">
+
+        <header class="web-intro">
+          <p class="eyebrow" data-reveal data-i18n="web.eyebrow">مواقع الويب · ٦ أعمال</p>
+          <h2 id="web-title" class="web-title" data-reveal style="--reveal-delay:80ms" data-i18n="web.title">تعمل في المتصفح، <em>بلا تثبيت</em>.</h2>
+          <p class="kbd-hint" data-reveal style="--reveal-delay:160ms">
+            <span data-i18n="web.hint">تصفّح بالتمرير أو بأسهم لوحة المفاتيح</span>
+            <kbd>↑</kbd><kbd>↓</kbd>
+          </p>
+        </header>
+
+        <section class="project" data-project="0" id="p-qudrah">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.1.kicker">تدريب · ويب</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.1.title">قُدرة، <em>محاكاة بأجواء القاعة</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.1.body">بنك أسئلة لاختبار القدرات يشرح لك سبب الخطأ قبل أن يكشف الصواب، ثم يضعك في محاكاة كاملة بمؤقّتها وضغطها، حتى تدخل القاعة وكأنك زرتها من قبل.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://www.iqudrah.com/" target="_blank" rel="noopener">
+              <span data-i18n="proj.1.cta">افتح قُدرة</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://www.iqudrah.com/" target="_blank" rel="noopener" dir="ltr" lang="en">iqudrah.com</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="0" data-reveal aria-label="معاينة لقطة قُدرة">
+            <img src="assets/projects/qudrah.jpg" alt="" width="1000" height="872" loading="lazy">
+          </button>
+        </section>
+
+        <section class="project" data-project="1" id="p-alc">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.2.kicker">منصة · تعلّم</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.2.title">رحلة ALC، <em>الإنجليزية بمنهجٍ واضح</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.2.body">منهج ALC كاملًا بين يديك في المتصفح: ثلاثون كتابًا، وخمسة آلاف كلمة بالنطق والأمثلة، وبطاقات مراجعة متباعدة تربط كل كلمة بدرسها.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://alcjourney.com/" target="_blank" rel="noopener">
+              <span data-i18n="proj.2.cta">افتح رحلة ALC</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://alcjourney.com/" target="_blank" rel="noopener" dir="ltr" lang="en">alcjourney.com</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="1" data-reveal aria-label="معاينة لقطة رحلة ALC">
+            <img src="assets/projects/alc.jpg" alt="" width="1000" height="703" loading="lazy">
+          </button>
+        </section>
+
+        <section class="project" data-project="2" id="p-pdf">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.3.kicker">أدوات · ويب</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.3.title">قارئ PDF، <em>نصُّك بين يديك لا حبيس الملف</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.3.body">يستخرج النصوص والجداول من ملفات PDF العربية والإنجليزية بدقة عالية، ويعيدها إليك قابلة للتحرير والتصدير فورًا من داخل المتصفح.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://pdfreader-alpha.vercel.app/" target="_blank" rel="noopener">
+              <span data-i18n="proj.3.cta">افتح قارئ PDF</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://pdfreader-alpha.vercel.app/" target="_blank" rel="noopener" dir="ltr" lang="en">pdfreader-alpha.vercel.app</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="2" data-reveal aria-label="معاينة لقطة قارئ PDF">
+            <img src="assets/projects/pdfreader.jpg" alt="" width="1000" height="879" loading="lazy">
+          </button>
+        </section>
+
+        <section class="project" data-project="3" id="p-aia2z">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.4.kicker">منهج · ذكاء اصطناعي</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.4.title">هندسة الذكاء الاصطناعي، <em>من المبادئ الأولى</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.4.body">٥٠٣ دروس متدرجة تأخذك من الأساسيات حتى بناء نموذج تدرّبه وتختبره بيدك، بشرح عربي واضح وتجارب تفاعلية تعمل داخل الصفحة.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://ai-a2z.dev/" target="_blank" rel="noopener">
+              <span data-i18n="proj.4.cta">افتح المنهج</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://ai-a2z.dev/" target="_blank" rel="noopener" dir="ltr" lang="en">ai-a2z.dev</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="3" data-reveal aria-label="معاينة لقطة هندسة الذكاء الاصطناعي">
+            <img src="assets/projects/aia2z.jpg" alt="" width="1000" height="872" loading="lazy">
+          </button>
+        </section>
+
+        <section class="project" data-project="4" id="p-python">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.5.kicker">منهج · بايثون</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.5.title">بايثون أكاديمي، <em>البرمجة من السطر الأول</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.5.body">ست وحدات و٣٦ درسًا في البرمجة لعلوم البيانات ببايثون، بشرحٍ عربي مبسّط و١٦ تحديًا برمجيًا يُصحَّح تلقائيًا داخل المتصفح.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://turkihanan1-arch.github.io/python-academy-605/" target="_blank" rel="noopener">
+              <span data-i18n="proj.5.cta">افتح بايثون أكاديمي</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://turkihanan1-arch.github.io/python-academy-605/" target="_blank" rel="noopener" dir="ltr" lang="en">python-academy-605</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="4" data-reveal aria-label="معاينة لقطة بايثون أكاديمي">
+            <img src="assets/projects/python.jpg" alt="" width="1000" height="872" loading="lazy">
+          </button>
+        </section>
+
+        <section class="project" data-project="5" id="p-madarij">
+          <p class="eyebrow project-eyebrow" data-reveal>
+            <span class="project-num" aria-hidden="true"></span>
+            <span data-i18n="proj.6.kicker">تعليم خاص · ويب</span>
+          </p>
+          <h2 data-reveal style="--reveal-delay:80ms" data-i18n="proj.6.title">مدارج، <em>الخطة تبدأ من الطفل</em></h2>
+          <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="proj.6.body">منصة عربية لمعلّمي صعوبات التعلّم لإدارة الخطط الفردية للطلاب، وتقديم دروس الفهم القرائي ومسبار الطلاقة، ومتابعة التقدّم مع تقارير جاهزة للأسرة.</p>
+          <div class="actions project-actions" data-reveal style="--reveal-delay:360ms">
+            <a class="visit" href="https://madarij-schools.madarij-turki.workers.dev/" target="_blank" rel="noopener">
+              <span data-i18n="proj.6.cta">افتح مدارج</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="project-url mono" href="https://madarij-schools.madarij-turki.workers.dev/" target="_blank" rel="noopener" dir="ltr" lang="en">madarij-schools.workers.dev</a>
+          </div>
+          <button type="button" class="project-shot" data-lightbox-web="5" data-reveal aria-label="معاينة لقطة مدارج">
+            <img src="assets/projects/madarij.jpg" alt="" width="1280" height="800" loading="lazy">
+          </button>
+        </section>
+
+      </div>
+
+      <div class="rail-column">
+        <div class="rail">
+          <div class="mac" id="macPanel" data-reveal="from-right" style="--accent:#34d399;--reveal-delay:200ms">
+            <div class="mac-screen">
+
+              <div class="screen-ambient" aria-hidden="true"></div>
+
+              <div class="mac-menubar" aria-hidden="true">
+                <img src="assets/mark.svg" alt="" width="15" height="15">
+                <b data-i18n="brand.name">تركي</b>
+                <span data-i18n="mac.menu1">ملف</span>
+                <span data-i18n="mac.menu2">تحرير</span>
+                <span data-i18n="mac.menu3">عرض</span>
+                <span data-i18n="mac.menu4">نافذة</span>
+                <span data-i18n="mac.menu5">مساعدة</span>
+                <span class="menubar-live"><i aria-hidden="true"></i><span data-i18n="mac.live">متاح للتعاون</span></span>
+                <span class="menubar-clock mono" id="menuClock">--:--</span>
+              </div>
+
+              <div class="thumb-stage" id="screenStack">
+                <figure class="screen is-on" data-screen="0">
+                  <button type="button" class="thumb-card" data-lightbox-web="0" aria-label="تكبير معاينة قُدرة">
+                    <span class="thumb-media">
+                      <img src="assets/projects/qudrah.jpg" alt="" width="1000" height="872" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p1.name">قُدرة</strong>
+                        <small data-i18n="proj.1.kicker">تدريب · ويب</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+                <figure class="screen" data-screen="1">
+                  <button type="button" class="thumb-card" data-lightbox-web="1" aria-label="تكبير معاينة رحلة ALC">
+                    <span class="thumb-media">
+                      <img src="assets/projects/alc.jpg" alt="" width="1000" height="703" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p2.name">رحلة ALC</strong>
+                        <small data-i18n="proj.2.kicker">منصة · تعلّم</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+                <figure class="screen" data-screen="2">
+                  <button type="button" class="thumb-card" data-lightbox-web="2" aria-label="تكبير معاينة قارئ PDF">
+                    <span class="thumb-media">
+                      <img src="assets/projects/pdfreader.jpg" alt="" width="1000" height="879" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p3.name">قارئ PDF</strong>
+                        <small data-i18n="proj.3.kicker">أدوات · ويب</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+                <figure class="screen" data-screen="3">
+                  <button type="button" class="thumb-card" data-lightbox-web="3" aria-label="تكبير معاينة هندسة الذكاء الاصطناعي">
+                    <span class="thumb-media">
+                      <img src="assets/projects/aia2z.jpg" alt="" width="1000" height="872" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p4.name">هندسة الذكاء الاصطناعي</strong>
+                        <small data-i18n="proj.4.kicker">منهج · ذكاء اصطناعي</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+                <figure class="screen" data-screen="4">
+                  <button type="button" class="thumb-card" data-lightbox-web="4" aria-label="تكبير معاينة بايثون أكاديمي">
+                    <span class="thumb-media">
+                      <img src="assets/projects/python.jpg" alt="" width="1000" height="872" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p5.name">بايثون أكاديمي</strong>
+                        <small data-i18n="proj.5.kicker">منهج · بايثون</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+                <figure class="screen" data-screen="5">
+                  <button type="button" class="thumb-card" data-lightbox-web="5" aria-label="تكبير معاينة مدارج">
+                    <span class="thumb-media">
+                      <img src="assets/projects/madarij.jpg" alt="" width="1280" height="800" loading="lazy">
+                    </span>
+                    <span class="thumb-bar">
+                      <span class="thumb-meta">
+                        <strong data-i18n="p6.name">مدارج</strong>
+                        <small data-i18n="proj.6.kicker">تعليم خاص · ويب</small>
+                      </span>
+                      <span class="thumb-expand" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4M6 14H2v-4M14 2l-4.5 4.5M2 14l4.5-4.5"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <a class="screen-tab" id="screenTab" href="https://www.iqudrah.com/" target="_blank" rel="noopener" aria-label="افتح iqudrah.com في تبويب جديد" title="iqudrah.com">
+                <span class="screen-tab-dot" aria-hidden="true"></span>
+                <span class="screen-tab-domain mono" id="screenDomain" dir="ltr" lang="en">iqudrah.com</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+
+              <div class="mac-dock">
+                <div class="dock-stack">
+                  <nav class="dock" id="dock" aria-label="أعمال تركي" data-i18n-aria="dock.nav">
+                    <a class="app is-active" href="#p-qudrah" data-project="0" aria-current="true" aria-label="قُدرة — انتقل إلى القسم" data-i18n-aria="proj.1.nav">
+                      <span class="app-icon"><img src="assets/icons/qudrah.png" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p1.name">قُدرة</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                    <a class="app" href="#p-alc" data-project="1" aria-label="رحلة ALC — انتقل إلى القسم" data-i18n-aria="proj.2.nav">
+                      <span class="app-icon"><img src="assets/icons/alc.png" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p2.name">رحلة ALC</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                    <a class="app" href="#p-pdf" data-project="2" aria-label="قارئ PDF — انتقل إلى القسم" data-i18n-aria="proj.3.nav">
+                      <span class="app-icon"><img src="assets/icons/pdf.png" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p3.name">قارئ PDF</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                    <a class="app" href="#p-aia2z" data-project="3" aria-label="هندسة الذكاء الاصطناعي — انتقل إلى القسم" data-i18n-aria="proj.4.nav">
+                      <span class="app-icon"><img src="assets/icons/aia2z.svg?v=2" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p4.name">هندسة الذكاء الاصطناعي</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                    <a class="app" href="#p-python" data-project="4" aria-label="بايثون أكاديمي — انتقل إلى القسم" data-i18n-aria="proj.5.nav">
+                      <span class="app-icon"><img src="assets/icons/python.svg?v=2" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p5.name">بايثون أكاديمي</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                    <a class="app" href="#p-madarij" data-project="5" aria-label="مدارج — انتقل إلى القسم" data-i18n-aria="proj.6.nav">
+                      <span class="app-icon"><img src="assets/icons/madarij.svg" alt="" width="50" height="50"></span>
+                      <span class="app-name" data-i18n="p6.name">مدارج</span>
+                      <i class="app-dot" aria-hidden="true"></i>
+                    </a>
+                  </nav>
+
+                  <div class="handle-footprint">
+                    <button class="handle" type="button" id="handle" data-i18n-aria="ui.langAria" aria-label="Switch to English">
+                      <svg class="handle-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="ribbon" aria-hidden="true">
     <div class="ribbon-track">
-      <span data-i18n="ribbon">عربيٌّ أولًا<i></i>المنهج قبل الواجهة<i></i>تعلّم لتبني<i></i>ابنِ لتُعلّم<i></i>أطلِق كاملًا<i></i>من الحرف الأول إلى النموذج الأول<i></i></span>
-      <span data-i18n="ribbon">عربيٌّ أولًا<i></i>المنهج قبل الواجهة<i></i>تعلّم لتبني<i></i>ابنِ لتُعلّم<i></i>أطلِق كاملًا<i></i>من الحرف الأول إلى النموذج الأول<i></i></span>
+      <span data-i18n="ribbon">عربيٌّ أولًا<i></i>المنهج قبل الواجهة<i></i>نَتعلّم لنبني<i></i>ونبني لنُعلّم<i></i>إصدارٌ موجز وفائدةٌ تامّة<i></i>من الفكرة الأولى إلى منتجٍ حيّ<i></i></span>
+      <span data-i18n="ribbon">عربيٌّ أولًا<i></i>المنهج قبل الواجهة<i></i>نَتعلّم لنبني<i></i>ونبني لنُعلّم<i></i>إصدارٌ موجز وفائدةٌ تامّة<i></i>من الفكرة الأولى إلى منتجٍ حيّ<i></i></span>
     </div>
   </div>
 
   <section class="vision" id="vision" aria-labelledby="vision-title">
     <div class="shell">
       <div class="vision-head">
-        <p class="eyebrow" data-reveal data-i18n="vision.eyebrow">الطموح</p>
-        <h2 id="vision-title" class="vision-title" data-reveal style="--reveal-delay:80ms" data-i18n="vision.title">العربية لا تنتظر من يترجم لها المستقبل، <em>بل من يبنيه بها</em>.</h2>
-        <p class="lede" data-reveal style="--reveal-delay:220ms" data-i18n="vision.body">كل عمل هنا أجاب عن سؤال واحد. والطموح أن تلتقي الأجوبة في طريق واحد، يمضي فيه المتعلّم العربي من أول حرف إلى أول نموذج يدرّبه بيده، بمنهج يحترم عقله ولغته ووقته.</p>
+        <p class="eyebrow" data-reveal data-i18n="vision.eyebrow">الرؤية</p>
+        <h2 id="vision-title" class="vision-title" data-reveal style="--reveal-delay:80ms" data-i18n="vision.title">العربية لا تنتظر من يترجم لها المستقبل، <em>بل من يصنعه بها</em>.</h2>
+        <p class="lede" data-reveal style="--reveal-delay:220ms" data-i18n="vision.body">كل عملٍ هنا جاء جوابًا عن حاجةٍ حقيقية. والطموح أن تتّصل هذه الأعمال في مسارٍ واحد، يمضي فيه المتعلّم العربي من أولى خطواته إلى الإتقان، بأدواتٍ تحترم عقله ولغته ووقته.</p>
       </div>
 
-      <p class="eyebrow quotes-label" data-reveal data-i18n="vision.qlabel">ما أهتدي به</p>
+      <p class="eyebrow quotes-label" data-reveal data-i18n="vision.qlabel">قواعد أهتدي بها</p>
       <div class="quotes">
         <figure class="quote" data-reveal style="--reveal-delay:80ms">
-          <blockquote data-i18n="q1.t">حدودُ لغتي تعني حدودَ عالمي.</blockquote>
+          <blockquote data-i18n="q1.t">حدودُ لغتي هي حدودُ عالمي.</blockquote>
           <figcaption><b data-i18n="q1.a">لودفيغ فتغنشتاين</b><span data-i18n="q1.s">رسالة منطقية فلسفية</span></figcaption>
         </figure>
         <figure class="quote" data-reveal style="--reveal-delay:180ms">
-          <blockquote data-i18n="q2.t">من لا يعرف إلى أيّ مرفأ يُبحر، فلا ريحَ تواتيه.</blockquote>
+          <blockquote data-i18n="q2.t">لا ريحَ تُسعف سفينةً بلا وجهة.</blockquote>
           <figcaption><b data-i18n="q2.a">سينيكا</b><span data-i18n="q2.s">رسائل إلى لوسيليوس</span></figcaption>
         </figure>
         <figure class="quote quote-verse" data-reveal style="--reveal-delay:280ms">
@@ -326,30 +574,63 @@
     <div class="shell notes-grid">
       <div class="notes-copy">
         <p class="eyebrow" data-reveal data-i18n="notes.eyebrow">دفتر</p>
-        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="notes.title">ما أكتبه <em>لأتذكّر</em>.</h2>
-        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="notes.body">جُملٌ قصيرة من ورشة البناء، أعود إليها كلما التبس عليّ الطريق.</p>
+        <h2 data-reveal style="--reveal-delay:80ms" data-i18n="notes.title">مبادئ <em>أعود إليها</em>.</h2>
+        <p class="body" data-reveal style="--reveal-delay:200ms" data-i18n="notes.body">خواطر قصيرة من قلب التجربة، أراجعها كلما تفرّقت بي السبل.</p>
       </div>
 
       <div class="note-list">
         <details class="note-card" open data-reveal style="--reveal-delay:80ms">
-          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n1.t">لماذا أبدأ بالمنهج لا بالواجهة</span><span class="n-plus" aria-hidden="true"></span></summary>
-          <p data-i18n="notes.n1.b">الواجهة الجميلة تجعل الدرس الرديء أسهل استعمالًا، لا أجود. أكتب السؤال وشرحه أولًا، ولا تأتي الشاشة إلا بعد أن أستطيع تعليمه على ورقة.</p>
+          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n1.t">لماذا أبدأ بالمنهج قبل الواجهة</span><span class="n-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="notes.n1.b">الواجهة الأنيقة تجعل الدرس الرديء أسهل تصفّحًا، لكنها لا تجعله أعمق أثرًا. أكتب السؤال وشرحه أولًا، ولا أرسم الشاشة إلا بعد أن يثبت الدرس على الورق.</p>
         </details>
 
         <details class="note-card" data-reveal style="--reveal-delay:160ms">
-          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n2.t">الترجمة ليست تعريبًا</span><span class="n-plus" aria-hidden="true"></span></summary>
-          <p data-i18n="notes.n2.b">«Submit» ليست «إرسال» في كل سياق، و«quiz» ليست «اختبارًا» دائمًا. أعيد كتابة الجملة كأنها وُلدت بالعربية، وأُبقي المصطلح الإنجليزي حين يكون هو الاسم.</p>
+          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n2.t">التعريب ليس ترجمةً حرفية</span><span class="n-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="notes.n2.b">ليست كل «Submit» إرسالًا، ولا كل «Quiz» اختبارًا. أصوغ الجملة كأنها وُلدت بالعربية ابتداءً، وأُبقي المصطلح الأجنبي حين يكون هو الاسم المتعارف عليه.</p>
         </details>
 
         <details class="note-card" data-reveal style="--reveal-delay:240ms">
-          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n3.t">أطلِق صغيرًا، لكن أطلِق كاملًا</span><span class="n-plus" aria-hidden="true"></span></summary>
-          <p data-i18n="notes.n3.b">لا تحتاج النسخة الأولى كل شيء، لكنها تحتاج حلقةً مكتملة: يدخل المتعلّم، فيفهم، فيخطئ، فيُصحَّح، فيعود. وما سوى ذلك يحتمل الانتظار.</p>
+          <summary><span class="n-index" aria-hidden="true"></span><span class="n-title" data-i18n="notes.n3.t">إصدارٌ أول موجز، لكنه تامّ الفائدة</span><span class="n-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="notes.n3.b">لا تحتاج النسخة الأولى أن تجمع كل الميزات، بل يكفيها أن تكتمل فيها تجربة المتعلّم: يدخل، فيفهم، فيخطئ، فيُصحَّح، ثم يعود. وما سوى ذلك يحتمل الانتظار.</p>
         </details>
       </div>
     </div>
   </section>
 
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <div class="lightbox__panel">
+    <div class="lightbox__top">
+      <div class="lightbox__heading">
+        <strong id="lbTitle"></strong>
+        <span id="lbSub"></span>
+      </div>
+      <div class="lightbox__tools">
+        <a class="lightbox__visit" id="lbVisit" href="#" target="_blank" rel="noopener">
+          <span id="lbVisitLabel" data-i18n="ui.open">افتح</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" class="lightbox__close" data-lb-close aria-label="إغلاق المعاينة" data-i18n-aria="ui.close">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5 12.5 12.5M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox__stage">
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="اللقطة السابقة" data-i18n-aria="ui.prev">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+      </button>
+      <div class="lightbox__media" id="lbMedia">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="اللقطة التالية" data-i18n-aria="ui.next">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </button>
+    </div>
+    <div class="lightbox__dots" id="lbDots" aria-hidden="true"></div>
+  </div>
+</div>
 
 <footer>
   <div class="shell footer-inner">
