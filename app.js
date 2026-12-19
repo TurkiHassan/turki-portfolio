@@ -47,7 +47,7 @@
     {
       url: "https://turkihanan1-arch.github.io/python-academy-605/",
       domain: "python-academy-605",
-      accent: "#a3e635",
+      accent: "#3fe0ff",
       img: "assets/projects/python.jpg",
       title: { ar: "بايثون أكاديمي", en: "Python Academy" },
       sub: { ar: "منهج · بايثون", en: "Curriculum · Python" },
@@ -59,6 +59,14 @@
       img: "assets/projects/madarij.jpg",
       title: { ar: "مدارج", en: "Madarij" },
       sub: { ar: "تعليم خاص · ويب", en: "Special Education · Web" },
+    },
+    {
+      url: "https://nahj-seven.vercel.app/",
+      domain: "nahj-seven.vercel.app",
+      accent: "#6d7dff",
+      img: "assets/projects/nahj.jpg",
+      title: { ar: "نهج", en: "Nahj" },
+      sub: { ar: "دورة · بناء بالذكاء الاصطناعي", en: "Course · Building with AI" },
     },
   ];
 
@@ -108,11 +116,11 @@
 
     "brand.name": "Turki",
 
-    "hero.kicker": "Six web works, three iOS apps — and just getting started",
+    "hero.kicker": "Seven web works, three iOS apps — and just getting started",
     "hero.title": "Building what Arabic <em>deserves</em>.",
     "hero.for": "For",
     "hero.lede":
-      "Every product here started with a real need that deserved a thoughtful Arabic tool — so I built it myself. Six web apps and three iOS apps live on the App Store today, and the story is only beginning.",
+      "Every product here started with a real need that deserved a thoughtful Arabic tool — so I built it myself. Seven web apps and three iOS apps live on the App Store today, and the story is only beginning.",
     "hero.cta1": "Explore the work",
     "hero.ctaWeb": "Web projects",
     "hero.cta2": "Vision",
@@ -150,7 +158,7 @@
     "app.pdf.c2": "Markdown",
     "app.pdf.c3": "Merge & Split",
 
-    "web.eyebrow": "Web Projects · 6 Works",
+    "web.eyebrow": "Web Projects · 7 Works",
     "web.title": "Running in the browser, <em>nothing to install</em>.",
     "web.hint": "Scroll or navigate with arrow keys",
 
@@ -206,12 +214,20 @@
     "proj.6.cta": "Open Madarij",
     "proj.6.nav": "Madarij — go to the section",
 
+    "proj.7.kicker": "Course · Building with AI",
+    "proj.7.title": "Nahj, <em>say it in Arabic, see it as a website</em>",
+    "proj.7.body":
+      "A free Arabic course that takes complete beginners from zero to a live website built with Claude Code or Codex: every step shows the command, where to type it, and a result you can check on your own screen.",
+    "proj.7.cta": "Open Nahj",
+    "proj.7.nav": "Nahj — go to the section",
+
     "p1.name": "Qudrah",
     "p2.name": "ALC Journey",
     "p3.name": "PDF Reader",
     "p4.name": "AI Engineering",
     "p5.name": "Python Academy",
     "p6.name": "Madarij",
+    "p7.name": "Nahj",
 
     ribbon:
       "Arabic first<i></i>Method before interface<i></i>Learn to build<i></i>Build to teach<i></i>Focused v1, complete value<i></i>From first idea to live product<i></i>",
@@ -252,8 +268,8 @@
     en: "Turki — Building what Arabic deserves",
   };
   const DESCRIPTIONS = {
-    ar: "ستة مواقع عربية وثلاثة تطبيقات على App Store، وطموح أكبر: أن يجد كل متعلّم عربي أداته بلغته، من الخطوة الأولى إلى الإتقان.",
-    en: "Six live Arabic web apps and three iOS apps on the App Store — built Arabic-first from first step to mastery.",
+    ar: "سبعة مواقع عربية وثلاثة تطبيقات على App Store، وطموح أكبر: أن يجد كل متعلّم عربي أداته بلغته، من الخطوة الأولى إلى الإتقان.",
+    en: "Seven live Arabic web apps and three iOS apps on the App Store — built Arabic-first from first step to mastery.",
   };
 
   const ROTATOR = {
