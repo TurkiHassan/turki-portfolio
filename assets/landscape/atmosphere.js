@@ -23,8 +23,9 @@ export function installLights(stars,ridge){
     const {left,top,scale,w,h,time,night,strength,celestial}=state;
     if(night+strength<.006)return;
     ctx.save();ctx.globalCompositeOperation='lighter';
-    for(let i=0;i<stars.length;i++){
-      const [u,v,r,phase,rate]=stars[i],px=left+u*scale,py=top+v*scale;
+    // Once the camera lifts, the mirrored sky above the frame twinkles too.
+    for(let j=0;j<stars.length*(state.tilt>0?2:1);j++){
+      const i=j%stars.length,[u,v0,r,phase,rate]=stars[i],v=j<stars.length?v0:-v0,px=left+u*scale,py=top+v*scale;
       if(px<0||px>w||py<0||py>h||Math.hypot(u-celestial[0],v-celestial[1])<36)continue;
       const light=nightAt(px,py,state);if(light<.012)continue;
       const pulse=.5+.5*Math.sin(time*(1.75+rate)+phase+Math.sin(time*.59+phase));
