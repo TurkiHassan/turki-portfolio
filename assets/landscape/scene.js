@@ -27,9 +27,9 @@ function moveMist(){
   sheets[2].set(705+90*Math.sin(time*.17-1),617+7*Math.sin(time*.25),680,91);
 }
 const birdCanvas = $('#birds'), ink = birdCanvas.getContext('2d');
-const intro = $('#landscape-intro'), dawn = $('.dawn-pin');
+const intro = $('#landscape-intro');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let w=1, h=1, scale=1, left=0, top=0, baseTop=0, dpr=1;
+let w=1, h=1, scale=1, left=0, top=0, dpr=1;
 let x=0, y=0, tx=0, ty=0, strength=0, nightMix=0, zoom=1;
 let touched=false, pressed=false, lastMove=-Infinity, time=0, last=performance.now(), frame;
 let renderer, material, world, camera, fallbackFog;
@@ -38,20 +38,18 @@ function aim(px,py){
   if(!touched || strength<.015){x=px;y=py;impulse.set(0,0)}
   touched=true;tx=px;ty=py;lastMove=performance.now();
 }
-for(const area of [intro,dawn]){
-  area.addEventListener('pointermove',e=>{
-    if(e.target.closest('button,a')){lastMove=-Infinity;return}
-    aim(e.clientX,e.clientY);
-  });
-  area.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,a'))return;
-    pressed=true;aim(e.clientX,e.clientY);
-  });
-  area.addEventListener('pointerleave',release);
-}
+intro.addEventListener('pointermove',e=>{
+  if(e.target.closest('button,a')){lastMove=-Infinity;return}
+  aim(e.clientX,e.clientY);
+});
+intro.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a'))return;
+  pressed=true;aim(e.clientX,e.clientY);
+});
 function release(){pressed=false;lastMove=-Infinity}
 window.addEventListener('pointerup',release);
 window.addEventListener('pointercancel',release);
+intro.addEventListener('pointerleave',release);
 window.addEventListener('blur',release);
 
 installSignature(reduced);
@@ -73,7 +71,7 @@ function createRenderer(){
     uniforms:{
       dayMap:{value:texture(day)},nightMap:{value:texture(night)},mistMap:{value:vapor},sheets:{value:sheets},
       size:{value:new Vector2()},visibleUV:{value:new Vector2()},origin:{value:new Vector2()},pointer:{value:new Vector2()},
-      clock:{value:0},radius:{value:1},amount:{value:0},fullNight:{value:0},tilt:{value:0},moon:{value:new Vector2(1608,99)}
+      clock:{value:0},radius:{value:1},amount:{value:0},fullNight:{value:0}
     },
     depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 screen;
@@ -81,18 +79,12 @@ function createRenderer(){
     fragmentShader:`varying vec2 screen;
     uniform sampler2D dayMap,nightMap,mistMap;
     uniform vec4 sheets[3];
-    uniform vec2 size, visibleUV,origin,pointer,moon;
-    uniform float clock,radius,amount,fullNight,tilt;
+    uniform vec2 size, visibleUV,origin,pointer;
+    uniform float clock,radius,amount,fullNight;
     void main(){
       vec2 p=origin+screen*visibleUV;
-      // Above the canvas edge the sky continues as its own mirror; the crescent
-      // is painted out there, and sets from the lower sky once the camera lifts.
-      vec2 q=vec2(p.x,abs(p.y));
-      float gone=p.y<0.?1.:smoothstep(.1,.5,tilt);
-      gone*=1.-smoothstep(22.,34.,length(q*vec2(1916.,821.)-moon));
-      vec2 st=vec2(q.x,1.-q.y);
+      vec2 st=vec2(p.x,1.-p.y);
       vec3 day=texture2D(dayMap,st).rgb, night=texture2D(nightMap,st).rgb;
-      if(gone>0.)night=mix(night,texture2D(nightMap,st+vec2(-.037,.012)).rgb,gone);
       float dist=length(screen*size-pointer)/radius;
       float veil=amount*(1.-smoothstep(.45,1.09,dist));
       float darkness=mix(fullNight,1.-fullNight,veil);
@@ -150,7 +142,6 @@ function resize(){
   const sx=left+1608*scale,sy=top+99*scale;
   if(sx<=w+57*scale && sx>w-58*scale)left=Math.max(w-1916*scale,left+w-58*scale-sx);
   if(sy>=-46*scale && sy<53*scale)top=Math.min(0,top+53*scale-sy);
-  baseTop=top;
   const position=(w<1916*scale?100*left/(w-1916*scale):50)+'% '+(h<821*scale?100*top/(h-821*scale):50)+'%';
   day.style.objectPosition=night.style.objectPosition=position;
   composeSky();
@@ -159,19 +150,9 @@ function resize(){
   if(renderer){
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
     material.uniforms.size.value.set(w,h);
-    material.uniforms.moon.value.set(celestial[0],celestial[1]);
+    material.uniforms.origin.value.set(-left/(1916*scale),-top/(821*scale));
     material.uniforms.visibleUV.value.set(w/(1916*scale),h/(821*scale));
   }
-  traceRidge();
-}
-// The painted skyline as a clip shape, so page headlines can set and rise
-// behind the mountains instead of floating over them.
-function traceRidge(){
-  const points=assets.ridge.map(([u,v])=>[left+u*scale,baseTop+(v+3)*scale]).filter(([px])=>px>-60&&px<w+60);
-  if(points.length<2)return;
-  const path=points.map(([px,py])=>px.toFixed(1)+'px '+py.toFixed(1)+'px').join(',');
-  document.documentElement.style.setProperty('--ridge',
-    `polygon(-60px -60px,-60px ${points[0][1].toFixed(1)}px,${path},${w+60}px ${points[points.length-1][1].toFixed(1)}px,${w+60}px -60px)`);
 }
 function buildFogSprite(){
   const source=document.createElement('canvas');source.width=mist.width;source.height=mist.height;
@@ -225,7 +206,7 @@ function drawBirds(lighting){
   }
 }
 function animate(now){
-  const interval=!window.landscapeScroll.busy && strength<.01 || reduced.matches?50:1000/45;
+  const interval=window.landscapeScroll.progress>=1 || reduced.matches?50:1000/45;
   if(now-last<interval-1){frame=requestAnimationFrame(animate);return}
   const dt=clamp((now-last)/1000,0,.08);last=now;
   if(!reduced.matches)time+=dt;
@@ -239,18 +220,14 @@ function animate(now){
   const show=touched && (pressed || now-lastMove<2900);
   strength+=((show?1:0)-strength)*ease(show?8:3.1);
   nightMix=window.landscapeScroll.night;
-  // The 2D fallback has no painted sky above the frame, so it stays level.
-  const tilt=renderer?window.landscapeScroll.tilt:0;
-  top=baseTop+tilt*h*.5;
   zoom+=((pressed?1.34:1)-zoom)*ease(5);
   const radius=clamp(Math.min(w,h)*.286,98,345)*zoom;
   const state={x,y,strength,night:nightMix,radius,w,h,left,top,scale,time,celestial,
-    bx:(x-left)/scale,by:(y-top)/scale,vx:impulse.x,contact,motion:!reduced.matches,tilt};
+    bx:(x-left)/scale,by:(y-top)/scale,vx:impulse.x,contact,motion:!reduced.matches};
   moveMist();plants.update(state,dt);
   if(renderer){
     const u=material.uniforms;
     plants.updateMesh();
-    u.origin.value.set(-left/(1916*scale),-top/(821*scale));u.tilt.value=tilt;
     u.pointer.value.set(x,y);u.radius.value=radius;u.amount.value=strength;
     u.fullNight.value=nightMix;u.clock.value=time;
     renderer.render(world,camera);

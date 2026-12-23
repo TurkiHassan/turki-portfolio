@@ -1,8 +1,8 @@
 /* ==========================================================================
    Turki — portfolio behaviour
    - Arabic is the authored default; the English dictionary lives here.
-   - Lightbox gallery, reveals, rotating audience line.
-   - The day/night journey lives in landscape-scroll.js, the star map in sky.js.
+   - Scroll drives the work panel: active project, dock icon, thumbnail, glow.
+   - Reading progress bar, keyboard project nav, Lightbox gallery, i18n, clock.
    ========================================================================== */
 
 (() => {
@@ -14,42 +14,56 @@
   const PROJECTS = [
     {
       url: "https://www.iqudrah.com/",
+      domain: "iqudrah.com",
+      accent: "#34d399",
       img: "assets/projects/qudrah.jpg",
       title: { ar: "قُدرة", en: "Qudrah" },
       sub: { ar: "تدريب · ويب", en: "Training · Web" },
     },
     {
       url: "https://alcjourney.com/",
+      domain: "alcjourney.com",
+      accent: "#2dd4bf",
       img: "assets/projects/alc.jpg",
       title: { ar: "رحلة ALC", en: "ALC Journey" },
       sub: { ar: "منصة · تعلّم", en: "Platform · Learning" },
     },
     {
       url: "https://pdfreader-alpha.vercel.app/",
+      domain: "pdfreader-alpha.vercel.app",
+      accent: "#f59e0b",
       img: "assets/projects/pdfreader.jpg",
       title: { ar: "قارئ PDF", en: "PDF Reader" },
       sub: { ar: "أدوات · ويب", en: "Tools · Web" },
     },
     {
       url: "https://ai-a2z.dev/",
+      domain: "ai-a2z.dev",
+      accent: "#38bdf8",
       img: "assets/projects/aia2z.jpg",
       title: { ar: "هندسة الذكاء الاصطناعي", en: "AI Engineering" },
       sub: { ar: "منهج · ذكاء اصطناعي", en: "Curriculum · AI" },
     },
     {
       url: "https://turkihanan1-arch.github.io/python-academy-605/",
+      domain: "python-academy-605",
+      accent: "#3fe0ff",
       img: "assets/projects/python.jpg",
       title: { ar: "بايثون أكاديمي", en: "Python Academy" },
       sub: { ar: "منهج · بايثون", en: "Curriculum · Python" },
     },
     {
       url: "https://madarij-schools.madarij-turki.workers.dev/",
+      domain: "madarij-schools.workers.dev",
+      accent: "#60a5fa",
       img: "assets/projects/madarij.jpg",
       title: { ar: "مدارج", en: "Madarij" },
       sub: { ar: "تعليم خاص · ويب", en: "Special Education · Web" },
     },
     {
       url: "https://nahj-seven.vercel.app/",
+      domain: "nahj-seven.vercel.app",
+      accent: "#6d7dff",
       img: "assets/projects/nahj.jpg",
       title: { ar: "نهج", en: "Nahj" },
       sub: { ar: "دورة · بناء بالذكاء الاصطناعي", en: "Course · Building with AI" },
@@ -105,10 +119,8 @@
     "hero.kicker": "Seven web works, three iOS apps — and just getting started",
     "hero.title": "Building what Arabic <em>deserves</em>.",
     "hero.for": "For",
-    "hero.lede1":
-      "Every product here started with a real need that deserved a thoughtful Arabic tool — so I built it myself.",
-    "hero.lede2":
-      "Seven web apps and three iOS apps live on the App Store today, and the story is only beginning.",
+    "hero.lede":
+      "Every product here started with a real need that deserved a thoughtful Arabic tool — so I built it myself. Seven web apps and three iOS apps live on the App Store today, and the story is only beginning.",
     "hero.cta1": "Explore the work",
     "hero.ctaWeb": "Web projects",
     "hero.cta2": "Vision",
@@ -116,7 +128,7 @@
     "apps.eyebrow": "Mobile Apps · App Store",
     "apps.title": "Three iOS apps, <em>built for daily use</em>.",
     "apps.lede":
-      "Native SwiftUI iPhone apps crafted Arabic-first to feel fast, offline-ready, and natural in your pocket — all live on the App Store. Hung here on the three stars of Orion's Belt.",
+      "Native SwiftUI iPhone apps crafted Arabic-first to feel fast, offline-ready, and natural in your pocket — all live on the App Store.",
 
     "app.storeCta": "App Store",
     "app.azm.previewAria": "Preview Azm app screenshots",
@@ -148,12 +160,16 @@
 
     "web.eyebrow": "Web Projects · 7 Works",
     "web.title": "Running in the browser, <em>nothing to install</em>.",
-    "web.hint": "Seven works, set on the seven stars of the Pleiades. Scroll to draw closer, or pick a star.",
+    "web.hint": "Scroll or navigate with arrow keys",
 
-    "vision.live": "Open to collaborate",
-    "vision.contact": "Message me on X",
+    "mac.menu1": "File",
+    "mac.menu2": "Edit",
+    "mac.menu3": "View",
+    "mac.menu4": "Window",
+    "mac.menu5": "Help",
+    "mac.live": "Open to collaborate",
 
-    "dock.nav": "Web works index",
+    "dock.nav": "Turki's web works",
     "social.nav": "My accounts",
 
     "proj.1.kicker": "Training · Web",
@@ -161,42 +177,49 @@
     "proj.1.body":
       "An aptitude-test question bank that explains why an answer falls short before revealing the right one, followed by a timed full simulation so exam day feels familiar.",
     "proj.1.cta": "Open Qudrah",
+    "proj.1.nav": "Qudrah — go to the section",
 
     "proj.2.kicker": "Platform · Learning",
     "proj.2.title": "ALC Journey, <em>English with a clear method</em>",
     "proj.2.body":
       "The full ALC curriculum in the browser: thirty books, five thousand words with audio and examples, and spaced-repetition flashcards tied directly to each lesson.",
     "proj.2.cta": "Open ALC Journey",
+    "proj.2.nav": "ALC Journey — go to the section",
 
     "proj.3.kicker": "Tools · Web",
     "proj.3.title": "PDF Reader, <em>your text freed from the file</em>",
     "proj.3.body":
       "Extracts text and tables accurately from Arabic and English PDFs and hands them back ready to edit and export right inside your browser.",
     "proj.3.cta": "Open PDF Reader",
+    "proj.3.nav": "PDF Reader — go to the section",
 
     "proj.4.kicker": "Curriculum · AI",
     "proj.4.title": "AI Engineering, <em>from first principles</em>",
     "proj.4.body":
       "503 progressive lessons taking you from fundamentals to a model you train and evaluate yourself — explained clearly in Arabic with interactive in-page experiments.",
     "proj.4.cta": "Open the curriculum",
+    "proj.4.nav": "AI Engineering — go to the section",
 
     "proj.5.kicker": "Curriculum · Python",
     "proj.5.title": "Python Academy, <em>code from line one</em>",
     "proj.5.body":
       "Six units and 36 lessons in Python for Data Science, taught in clear Arabic with 16 coding challenges graded automatically inside the browser.",
     "proj.5.cta": "Open Python Academy",
+    "proj.5.nav": "Python Academy — go to the section",
 
     "proj.6.kicker": "Special Education · Web",
     "proj.6.title": "Madarij, <em>every plan starts with the child</em>",
     "proj.6.body":
       "An Arabic platform for learning-difficulties teachers to manage individualized plans, run reading comprehension and fluency probes, and print family progress reports.",
     "proj.6.cta": "Open Madarij",
+    "proj.6.nav": "Madarij — go to the section",
 
     "proj.7.kicker": "Course · Building with AI",
     "proj.7.title": "Nahj, <em>say it in Arabic, see it as a website</em>",
     "proj.7.body":
       "A free Arabic course that takes complete beginners from zero to a live website built with Claude Code or Codex: every step shows the command, where to type it, and a result you can check on your own screen.",
     "proj.7.cta": "Open Nahj",
+    "proj.7.nav": "Nahj — go to the section",
 
     "p1.name": "Qudrah",
     "p2.name": "ALC Journey",
@@ -206,12 +229,8 @@
     "p6.name": "Madarij",
     "p7.name": "Nahj",
 
-    "pr.1": "Arabic first",
-    "pr.2": "Method before interface",
-    "pr.3": "Learn to build",
-    "pr.4": "Build to teach",
-    "pr.5": "Focused v1, complete value",
-    "pr.6": "From first idea to live product",
+    ribbon:
+      "Arabic first<i></i>Method before interface<i></i>Learn to build<i></i>Build to teach<i></i>Focused v1, complete value<i></i>From first idea to live product<i></i>",
 
     "vision.eyebrow": "Vision",
     "vision.title": "Arabic is not waiting for someone to translate the future, <em>but for someone to craft it in Arabic</em>.",
@@ -224,7 +243,7 @@
     "q2.t": "No wind favours a ship without a destination.",
     "q2.a": "Seneca",
     "q2.s": "Letters to Lucilius",
-    "q3.t": "<span>Resolve comes in the measure of the resolute,</span> <span>and noble deeds in the measure of the noble.</span>",
+    "q3.t": "Resolve comes in the measure of the resolute,<br>and noble deeds in the measure of the noble.",
     "q3.a": "Al-Mutanabbi",
     "q3.s": "From his ode to Sayf al-Dawla",
 
@@ -374,6 +393,177 @@
     });
   }
 
+  /* ----------------------------------------------------------------- clock */
+
+  function hhmm(timeZone) {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).format(new Date());
+    } catch (e) {
+      return "--:--";
+    }
+  }
+
+  function tick() {
+    const clock = $("#menuClock");
+    if (!clock) return;
+    const time = hhmm("Asia/Riyadh");
+    if (clock.textContent !== time) clock.textContent = time;
+  }
+
+  /* ------------------------------------------------------- scroll progress */
+
+  const progressBar = $("#scrollProgress span");
+
+  function updateProgress() {
+    if (!progressBar) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollY / max));
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+
+  /* ---------------------------------------------------------- work panel */
+
+  const macPanel = $("#macPanel");
+  const webSection = $("#websites");
+  const apps = $$(".app[data-project]");
+  const screens = $$(".screen[data-screen]");
+  const sections = $$(".project[data-project]");
+  const tab = $("#screenTab");
+  const tabDomain = $("#screenDomain");
+
+  let current = -1;
+
+  function updateTabAria(index) {
+    if (!tab) return;
+    const domain = PROJECTS[index].domain;
+    tab.setAttribute(
+      "aria-label",
+      lang === "ar" ? `افتح ${domain} في تبويب جديد` : `Open ${domain} in a new tab`
+    );
+  }
+
+  function setActive(next) {
+    const index = Math.max(0, Math.min(PROJECTS.length - 1, Number(next) || 0));
+    if (index === current) return;
+    current = index;
+    updateTabAria(index);
+    const project = PROJECTS[index];
+
+    if (macPanel && project.accent) {
+      macPanel.style.setProperty("--accent", project.accent);
+    }
+
+    apps.forEach((app) => {
+      const on = Number(app.dataset.project) === index;
+      app.classList.toggle("is-active", on);
+      if (on) app.setAttribute("aria-current", "true");
+      else app.removeAttribute("aria-current");
+    });
+
+    screens.forEach((screen) => {
+      screen.classList.toggle("is-on", Number(screen.dataset.screen) === index);
+    });
+
+    sections.forEach((section) => {
+      section.classList.toggle("is-current", Number(section.dataset.project) === index);
+    });
+
+    if (tab) {
+      tab.href = project.url;
+      tab.title = project.domain;
+    }
+    if (tabDomain) tabDomain.textContent = project.domain;
+  }
+
+  let ticking = false;
+  let lockUntil = 0;
+
+  function updateActive() {
+    if (!sections.length) return;
+    const mid = innerHeight * 0.5;
+    let best = 0;
+    let bestDistance = Infinity;
+
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - mid);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = index;
+      }
+    });
+
+    setActive(best);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      updateProgress();
+      if (performance.now() < lockUntil) return;
+      updateActive();
+    });
+  }
+
+  function jumpToProject(index) {
+    const clamped = Math.max(0, Math.min(PROJECTS.length - 1, index));
+    const target = sections[clamped];
+    if (!target) return;
+    setActive(clamped);
+    lockUntil = performance.now() + (reduceMotion ? 0 : 1200);
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  function initPanel() {
+    apps.forEach((app) => {
+      app.addEventListener("click", () => {
+        setActive(Number(app.dataset.project));
+        lockUntil = performance.now() + (reduceMotion ? 0 : 1800);
+      });
+    });
+
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("scrollend", () => {
+      updateProgress();
+      updateActive();
+    });
+    addEventListener("resize", onScroll, { passive: true });
+    addEventListener("load", () => {
+      updateProgress();
+      updateActive();
+    });
+    addEventListener("wheel", () => (lockUntil = 0), { passive: true });
+    addEventListener("touchstart", () => (lockUntil = 0), { passive: true });
+
+    // Keyboard navigation between web projects (ArrowUp / ArrowDown)
+    addEventListener("keydown", (e) => {
+      if (lb && !lb.hidden) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      if (!webSection) return;
+      const rect = webSection.getBoundingClientRect();
+      const inWebView = rect.top < innerHeight * 0.75 && rect.bottom > innerHeight * 0.25;
+      if (!inWebView) return;
+      const delta = e.key === "ArrowDown" ? 1 : -1;
+      const next = current + delta;
+      if (next < 0 || next >= PROJECTS.length) return;
+      e.preventDefault();
+      jumpToProject(next);
+    });
+
+    setActive(0);
+    updateActive();
+    updateProgress();
+  }
+
   /* --------------------------------------------------------------- lightbox */
 
   const lb = $("#lightbox");
@@ -388,7 +578,6 @@
   const lbDots = $("#lbDots");
 
   let lbState = null;
-  let lbOpener = null;
 
   function renderLightboxSlide() {
     if (!lbState) return;
@@ -420,7 +609,6 @@
       shots.forEach((_, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.setAttribute("aria-label", String(i + 1));
         dot.addEventListener("click", () => {
           lbState.index = i;
           renderLightboxSlide();
@@ -430,9 +618,7 @@
     }
 
     renderLightboxSlide();
-    lbOpener = document.activeElement;
     lb.hidden = false;
-    $(".lightbox__close", lb).focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
   }
 
@@ -441,7 +627,6 @@
     lb.hidden = true;
     lbState = null;
     document.body.style.overflow = "";
-    lbOpener?.focus({ preventScroll: true });
   }
 
   function stepLightbox(delta) {
@@ -489,14 +674,7 @@
 
     addEventListener("keydown", (e) => {
       if (!lb || lb.hidden) return;
-      if (e.key === "Tab") {
-        const stops = $$("a[href], button", lb).filter((el) => el.offsetParent);
-        const edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
-        if (document.activeElement === edge) {
-          e.preventDefault();
-          (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
-        }
-      } else if (e.key === "Escape") closeLightbox();
+      if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") stepLightbox(lang === "ar" ? 1 : -1);
       else if (e.key === "ArrowRight") stepLightbox(lang === "ar" ? -1 : 1);
     });
@@ -543,15 +721,16 @@
   function setLang(next, persist = true) {
     lang = next === "en" ? "en" : "ar";
     applyStrings();
+    updateTabAria(current < 0 ? 0 : current);
     splitHeadings();
     renderRotator();
+    tick();
     if (persist) {
       try {
         localStorage.setItem("lang", lang);
       } catch (e) {}
     }
     initReveal();
-    dispatchEvent(new Event("languagechange-ui"));
     window.__ready = true;
     html.classList.remove("lang-pending");
   }
@@ -563,10 +742,15 @@
   /* ------------------------------------------------------------------ init */
 
   setLang(lang, false);
+  initPanel();
   initLightbox();
   initRotator();
 
   $("#langSwitch")?.addEventListener("click", toggleLang);
+  $("#handle")?.addEventListener("click", toggleLang);
+
+  tick();
+  setInterval(tick, 1000);
 
   window.__ready = true;
   html.classList.remove("lang-pending");
