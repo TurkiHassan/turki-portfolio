@@ -37,6 +37,21 @@ async function run(f,name,from,to,ms,curve,side){
 function info(w){const c=document.createElement('canvas').getContext('webgl2');const e=c&&c.getExtension('WEBGL_debug_renderer_info');return {gl:c?(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'yes'):'none',surface:w.document.querySelector('.surface')?.className,cores:navigator.hardwareConcurrency,rm:matchMedia('(prefers-reduced-motion: reduce)').matches,dpr:devicePixelRatio}}
 (async()=>{
  const vs=(q.get('v')||'before,after').split(',');
+ if(q.has('strip')){ // same version at several scroll positions, scaled down
+   const ps=q.get('strip').split(',').map(Number),z=+q.get('z')||.5;document.getElementById('stage').style.zoom=z;const info=[];
+   const fs=[];for(const p of ps)fs.push(await mount(vs[0]));await wait(1500);
+   fs.forEach((f,i)=>go(f.contentWindow,ps[i]*(f.contentWindow.document.getElementById('landscape-intro').offsetHeight-H)));
+   await wait(1800);fs.forEach((f,i)=>{const w=f.contentWindow,d=w.document,c=s=>+(+w.getComputedStyle(d.querySelector(s)).opacity).toFixed(2);info.push({p:ps[i],contentVisiblePx:Math.max(0,Math.round(H-d.querySelector('.hero-band').getBoundingClientRect().top)),night:+w.landscapeScroll.night.toFixed(2),pin:c('.landscape-pin'),shade:c('.reading-shade')})});
+   out.textContent='ready '+JSON.stringify(info);return}
+ if(q.has('trace')){ // per-frame: does content enter before night and shade are complete?
+   const res=[];for(const v of vs){const f=await mount(v),w=f.contentWindow,d=w.document;await wait(1200);
+   const intro=d.getElementById('landscape-intro').offsetHeight;
+   const mv=async(from,to,ms,name)=>{go(w,from);await wait(600);const rows=[];await new Promise(done=>{let s;const st=ts=>{s??=ts;const t=Math.min(1,(ts-s)/ms);go(w,from+(to-from)*t);
+     w.setTimeout(()=>{const px=H-d.querySelector('.hero-band').getBoundingClientRect().top;rows.push([Math.round(px),+w.landscapeScroll.night.toFixed(2),+(+w.getComputedStyle(d.querySelector('.reading-shade')).opacity).toFixed(2),+(+w.getComputedStyle(d.querySelector('.landscape-pin')).opacity).toFixed(2)])},0);
+     t<1?w.__b.raf(st):setTimeout(done,100)};w.__b.raf(st)});
+     const vis=rows.filter(r=>r[0]>0),bad=vis.filter(r=>r[1]<.99||r[2]<.95);res.push({v,name,frames:rows.length,visible:vis.length,early:bad.length,worst:bad.sort((a,b)=>a[1]-b[1])[0]})};
+   await mv(0,intro+300,2500,'slow down');await mv(intro+300,0,2500,'slow up');await mv(0,intro+300,180,'fast down');await mv(intro+300,0,180,'fast up');f.remove()}
+   out.textContent=res.map(r=>JSON.stringify(r)).join('\n')+'\nready';return}
  if(q.has('shot')){ // still comparison: scroll both to intro fraction (or px)
    const k=+q.get('shot');const fs=[];for(const v of vs)fs.push(await mount(v));
    const list=(q.get('at')||'').split(',').filter(Boolean);

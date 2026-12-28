@@ -10,7 +10,6 @@
 (() => {
   const intro = document.getElementById('landscape-intro');
   const pin = intro.querySelector('.landscape-pin');
-  const caption = intro.querySelector('.landscape-caption');
   const poster = document.querySelector('.landscape-day-poster');
   const sunset = document.querySelector('.sunset-light');
   const twilight = document.querySelector('.twilight-light');
@@ -18,7 +17,6 @@
   const veil = document.querySelector('.top-veil');
   const stage = document.getElementById('scene');
   const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const state = window.landscapeScroll = { progress: 0, night: 0, scrolling: false };
   const clamp = n => Math.max(0, Math.min(1, n));
   function smooth(a, b, value) {
@@ -37,14 +35,7 @@
     const reading = smooth(.81, 1, t);
     if (shade) shade.style.opacity = reading.toFixed(4);
     if (veil) veil.style.opacity = (.12 + .85 * reading).toFixed(4);
-    // The signature drifts up gently under the scroll, instead of sitting
-    // perfectly still for the whole pinned stretch, so the gesture always
-    // reads as moving the page, not stuck in place.
-    // The pin fades as a whole, so its shadow leaves together with the signature.
     pin.style.opacity = (1 - smooth(.48, .9, t)).toFixed(4);
-    if (caption) {
-      caption.style.transform = reduced.matches ? 'none' : `translateY(${(-26 * smooth(0, .6, t)).toFixed(2)}px)`;
-    }
     const inert = t >= .91;
     if (inert !== wasInert) { pin.inert = inert; wasInert = inert; }
   }
