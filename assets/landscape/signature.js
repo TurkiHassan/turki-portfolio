@@ -64,6 +64,14 @@ export function installSignature(reduced){
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){cancelAnimationFrame(raf);}else play();
   });
-  window.addEventListener('resize',()=>{if(!running)play()});
+  let lastWidth=innerWidth;
+  window.addEventListener('resize',()=>{
+    // Replaying the signature on every "resize" would also do it each time
+    // the mobile address bar slides away mid-scroll — only a real width
+    // change (rotation, window resize) should restart it.
+    if(innerWidth===lastWidth)return;
+    lastWidth=innerWidth;
+    if(!running)play();
+  });
   play();
 }

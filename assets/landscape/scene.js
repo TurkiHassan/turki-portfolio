@@ -29,7 +29,7 @@ function moveMist(){
 const birdCanvas = $('#birds'), ink = birdCanvas.getContext('2d');
 const intro = $('#landscape-intro');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let w=1, h=1, scale=1, left=0, top=0, dpr=1;
+let w=0, h=0, scale=1, left=0, top=0, dpr=1;
 let x=0, y=0, tx=0, ty=0, strength=0, nightMix=0, zoom=1;
 let touched=false, pressed=false, lastMove=-Infinity, time=0, last=performance.now(), frame;
 let renderer, material, world, camera, fallbackFog;
@@ -135,8 +135,13 @@ function composeSky(){
     if(material)material.uniforms[i?'nightMap':'dayMap'].value.needsUpdate=true;
   });
 }
-function resize(){
-  w=stage.clientWidth;h=stage.clientHeight;
+function resize(force){
+  const nw=stage.clientWidth,nh=stage.clientHeight;
+  // The mobile address bar showing or hiding fires "resize" too, but the
+  // stage is sized with 100lvh so it stays put — skip the redraw when it did,
+  // except right after creating the renderer, which needs sizing regardless.
+  if(!force && nw===w && nh===h)return;
+  w=nw;h=nh;
   dpr=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2600000/(w*h)));
   scale=Math.max(w/1916,h/821);left=(w-1916*scale)/2;top=(h-821*scale)/2;
   const sx=left+1608*scale,sy=top+99*scale;
@@ -206,6 +211,11 @@ function drawBirds(lighting){
   }
 }
 function animate(now){
+  // Once the reader is past the intro, a moving page is all they notice —
+  // hold the painting still while they scroll and resume it once they stop.
+  if(window.landscapeScroll.progress>=1 && window.landscapeScroll.scrolling){
+    frame=requestAnimationFrame(animate);return;
+  }
   const interval=window.landscapeScroll.progress>=1 || reduced.matches?50:1000/45;
   if(now-last<interval-1){frame=requestAnimationFrame(animate);return}
   const dt=clamp((now-last)/1000,0,.08);last=now;
@@ -241,7 +251,7 @@ async function start(){
   resize();
   try{createRenderer()}catch{renderer=null}
   if(!renderer){buildFogSprite();cpuRender=fallbackRenderer(day,night,plants,birdCanvas)}
-  resize();window.addEventListener('resize',resize);
+  resize(true);window.addEventListener('resize',()=>resize());
   frame=requestAnimationFrame(animate);
   document.addEventListener('visibilitychange',()=>{
     cancelAnimationFrame(frame);
