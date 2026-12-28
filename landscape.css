@@ -3,6 +3,7 @@ body { isolation: isolate; }
 .landscape {
   position: fixed;
   inset: 0 0 auto 0;
+  height: 100vh;
   height: 100lvh;
   z-index: -1;
   isolation: isolate;
@@ -32,19 +33,19 @@ body { isolation: isolate; }
 .reading-shade {
   z-index: 4;
   background: linear-gradient(90deg,#080e175e,#070c1494 56%,#060b13d6);
-  opacity: 0;
+  opacity: 1;
   will-change: opacity;
 }
 [dir="ltr"] .reading-shade { transform: scaleX(-1); }
 .has-landscape .top-veil { opacity: .12; will-change: opacity; }
 .landscape-intro { display: none; }
 .has-landscape .landscape-intro { display: block; position: relative; height: 188vh; height: 188svh; }
-.landscape-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.landscape-pin { position: sticky; top: 0; height: 100vh; height: 100svh; will-change: opacity; }
 .landscape-pin::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(0deg,#08121c68,transparent 33%),radial-gradient(ellipse at 4% 98%,#08132076,transparent 46%);
 }
-.landscape-caption { position: absolute; left: clamp(24px,5.3vw,110px); bottom: 9%; color: white; text-align: left; will-change: opacity, transform; }
+.landscape-caption { position: absolute; left: clamp(24px,5.3vw,110px); bottom: 9%; color: white; text-align: left; will-change: transform; }
 #replay { display: block; width: clamp(185px,19.5vw,365px); line-height: 1; padding: 0; margin: 0; color: inherit; background: none; border: none; cursor: pointer; }
 #replay .signature-name { font: italic 5rem Georgia,serif; }
 #replay #hand { display: none; width: 100%; aspect-ratio: 304/122; filter: drop-shadow(0 2px 7px #10192750); }

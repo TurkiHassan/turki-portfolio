@@ -1,0 +1,59 @@
+/* A single painted horizon stays aligned through the intro and the portfolio. */
+body { isolation: isolate; }
+.landscape {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100lvh;
+  z-index: -1;
+  isolation: isolate;
+  pointer-events: none;
+  overflow: hidden;
+  background: #101724 url("assets/landscape/night-poster.webp") center / cover no-repeat;
+}
+.landscape > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.landscape-day-poster { background: url("assets/landscape/day-poster.webp") center / cover no-repeat; opacity: 0; will-change: opacity; }
+.landscape.is-painted .landscape-day-poster { visibility: hidden; }
+.landscape .surface { z-index: 1; }
+.landscape #birds { z-index: 2; }
+.sunset-light {
+  z-index: 3;
+  background: linear-gradient(180deg, #9c6898 0%, #ed9979 25%, #ffab57 47%, #bd7451 64%, #9d613e);
+  mix-blend-mode: color;
+  opacity: 0;
+  will-change: opacity;
+}
+.twilight-light {
+  z-index: 3;
+  background: linear-gradient(180deg, #414997 3%, #a66f9b 32%, #e79677 49%, #6f607f 68%, #414c69);
+  mix-blend-mode: color;
+  opacity: 0;
+  will-change: opacity;
+}
+.reading-shade {
+  z-index: 4;
+  background: linear-gradient(90deg,#080e175e,#070c1494 56%,#060b13d6);
+  opacity: 0;
+  will-change: opacity;
+}
+[dir="ltr"] .reading-shade { transform: scaleX(-1); }
+.has-landscape .top-veil { opacity: .12; will-change: opacity; }
+.landscape-intro { display: none; }
+.has-landscape .landscape-intro { display: block; position: relative; height: 188vh; height: 188svh; }
+.landscape-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.landscape-pin::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg,#08121c68,transparent 33%),radial-gradient(ellipse at 4% 98%,#08132076,transparent 46%);
+}
+.landscape-caption { position: absolute; left: clamp(24px,5.3vw,110px); bottom: 9%; color: white; text-align: left; will-change: opacity, transform; }
+#replay { display: block; width: clamp(185px,19.5vw,365px); line-height: 1; padding: 0; margin: 0; color: inherit; background: none; border: none; cursor: pointer; }
+#replay .signature-name { font: italic 5rem Georgia,serif; }
+#replay #hand { display: none; width: 100%; aspect-ratio: 304/122; filter: drop-shadow(0 2px 7px #10192750); }
+#replay.has-ink #hand { display:block; }
+#replay.has-ink .signature-name { display: none; }
+.signature { display: block; min-height: 1.2em; padding-left: .1em; font: 400 clamp(1.4rem,2.3vw,2.7rem)/1.2 "Courier New",monospace; letter-spacing: -.07em; white-space: pre; }
+.signature.typing::after { content: "▏"; font-size: .85em; }
+@media(max-width:650px) {
+  .landscape-caption { left: 7vw; bottom: 16%; }
+  .reading-shade { background: linear-gradient(180deg,#060b136b,#060c17a8 45%,#060b13ad); }
+}
+@media(prefers-reduced-motion:reduce) { .has-landscape .landscape-intro { height: 145vh; height: 145svh; } }

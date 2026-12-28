@@ -3,9 +3,10 @@
 //
 // Styles are written straight onto the few elements that use them, instead of
 // as custom properties on :root (which every scroll frame would force the
-// browser to re-check the whole document for). Height is read from the pinned
-// stage itself (100svh, fixed regardless of the mobile address bar) instead of
-// window.innerHeight, so the bar showing or hiding never makes the scene jump.
+// browser to re-check the whole document for). Height is read from the painted
+// stage (100lvh, fixed regardless of the mobile address bar) instead of
+// window.innerHeight, so the bar showing or hiding never makes the scene jump
+// and night is complete before the content enters, even with the bar hidden.
 (() => {
   const intro = document.getElementById('landscape-intro');
   const pin = intro.querySelector('.landscape-pin');
@@ -15,7 +16,9 @@
   const twilight = document.querySelector('.twilight-light');
   const shade = document.querySelector('.reading-shade');
   const veil = document.querySelector('.top-veil');
+  const stage = document.getElementById('scene');
   const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const state = window.landscapeScroll = { progress: 0, night: 0, scrolling: false };
   const clamp = n => Math.max(0, Math.min(1, n));
   function smooth(a, b, value) {
@@ -37,15 +40,16 @@
     // The signature drifts up gently under the scroll, instead of sitting
     // perfectly still for the whole pinned stretch, so the gesture always
     // reads as moving the page, not stuck in place.
+    // The pin fades as a whole, so its shadow leaves together with the signature.
+    pin.style.opacity = (1 - smooth(.48, .9, t)).toFixed(4);
     if (caption) {
-      caption.style.opacity = (1 - smooth(.48, .9, t)).toFixed(4);
-      caption.style.transform = `translateY(${(-26 * smooth(0, .6, t)).toFixed(2)}px)`;
+      caption.style.transform = reduced.matches ? 'none' : `translateY(${(-26 * smooth(0, .6, t)).toFixed(2)}px)`;
     }
     const inert = t >= .91;
     if (inert !== wasInert) { pin.inert = inert; wasInert = inert; }
   }
   function measure() {
-    distance = Math.max(1, intro.offsetHeight - pin.offsetHeight);
+    distance = Math.max(1, intro.offsetHeight - stage.offsetHeight);
     sync();
   }
   function onScroll() {

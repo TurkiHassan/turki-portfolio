@@ -12,7 +12,7 @@ try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(B.on&&!e.hadRecentI
 try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(B.on){B.loafN++;B.loaf+=e.duration}})).observe({type:'long-animation-frame',buffered:true})}catch(e){}
 })()<\/script>`;
 async function mount(v){
-  const base=new URL(v==='before'?'before/':v==='after'?'./':v,location.href).href;
+  const base=new URL(v==='before'?'before/':v==='after'?'./':v+'/',location.href).href;
   let html=await (await fetch(base+'index.html',{cache:'no-store'})).text();
   html=html.replace('<head>','<head><base href="'+base+'">'+inject);
   const f=document.createElement('iframe');f.width=W;f.height=H;f.style.width=W+'px';f.style.height=H+'px';
@@ -45,7 +45,8 @@ function info(w){const c=document.createElement('canvas').getContext('webgl2');c
      const y=list.length?w.document.querySelector(list[0]).getBoundingClientRect().top+w.scrollY-(+list[1]||0):k*(intro.offsetHeight-H);
      w.document.documentElement.style.scrollBehavior='auto';
      if(q.get('ramp')){const n=20;for(let i=0;i<=n;i++){go(w,y*i/n);await wait(16)}}else go(w,y)}
-   await wait(+q.get('after')||250);out.textContent='ready';return}
+   if(q.has('hold')){let k=0;const tick=()=>{k++;for(const f of fs)f.contentWindow.scrollBy({top:k%2?1:-1,behavior:'instant'});requestAnimationFrame(tick)};tick()}
+   await wait(+q.get('after')||250);out.textContent='ready '+JSON.stringify(fs.map(f=>({...f.contentWindow.landscapeScroll,pin:f.contentWindow.document.querySelector('.landscape-pin').style.opacity||f.contentWindow.getComputedStyle(f.contentWindow.document.querySelector('.landscape-pin')).opacity})));return}
  const res=[];
  for(const v of vs){const f=await mount(v),w=f.contentWindow;if(!res.length)res.push(info(w));await wait(1500);
    const intro=w.document.getElementById('landscape-intro').offsetHeight,end=w.document.documentElement.scrollHeight-H,R=[];
