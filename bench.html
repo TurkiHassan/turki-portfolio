@@ -1,0 +1,62 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>bench</title>
+<style>body{margin:0;background:#444;color:#fff;font:12px monospace}iframe{border:0;background:#000;vertical-align:top;margin-right:8px}pre{white-space:pre-wrap;margin:0;padding:4px}</style>
+<div id="stage"></div><pre id="out">running</pre>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||390,H=+q.get('h')||700,out=document.getElementById('out');
+const inject=`<script>(()=>{const raf=window.requestAnimationFrame.bind(window);const B=window.__b={on:false,frames:[],js:0,t0:0,ts:0,cls:0,loaf:0,loafN:0};
+const ch=new MessageChannel();ch.port1.onmessage=()=>{if(B.on&&B.t0){B.frames.push([B.ts,B.js,performance.now()-B.t0]);}B.js=0;B.t0=0};
+function open(ts){if(!B.t0){B.t0=performance.now();B.ts=ts;ch.port2.postMessage(0)}}
+window.requestAnimationFrame=cb=>raf(ts=>{open(ts);const a=performance.now();try{cb(ts)}finally{B.js+=performance.now()-a}});
+B.raf=raf;B.beat=()=>raf(ts=>{open(ts);if(B.on)B.beat()});
+try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(B.on&&!e.hadRecentInput)B.cls+=e.value})).observe({type:'layout-shift',buffered:true})}catch(e){}
+try{new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(B.on){B.loafN++;B.loaf+=e.duration}})).observe({type:'long-animation-frame',buffered:true})}catch(e){}
+})()<\/script>`;
+async function mount(v){
+  const base=new URL(v==='before'?'before/':v==='after'?'./':v,location.href).href;
+  let html=await (await fetch(base+'index.html',{cache:'no-store'})).text();
+  html=html.replace('<head>','<head><base href="'+base+'">'+inject);
+  const f=document.createElement('iframe');f.width=W;f.height=H;f.style.width=W+'px';f.style.height=H+'px';
+  f.srcdoc=html;document.getElementById('stage').append(f);
+  await new Promise(r=>f.onload=r);
+  const w=f.contentWindow;for(let i=0;i<80&&!w.document.querySelector('.is-painted');i++)await wait(100);
+  return f;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ease=t=>1-Math.pow(1-t,3);
+const go=(w,y)=>w.scrollTo({top:y,left:0,behavior:'instant'});
+async function run(f,name,from,to,ms,curve,side){
+  const w=f.contentWindow,B=w.__b;go(w,from);await wait(700);
+  B.frames=[];B.cls=B.loaf=B.loafN=0;B.on=true;B.beat();
+  if(side)setTimeout(side,ms*.35);
+  await new Promise(done=>{let s;const step=ts=>{s??=ts;const t=Math.min(1,(ts-s)/ms);go(w,from+(to-from)*curve(t));t<1?B.raf(step):B.raf(()=>B.raf(done))};B.raf(step)});
+  B.on=false;await wait(120);
+  const F=B.frames,d=F.slice(1).map((x,i)=>x[0]-F[i][0]).filter(x=>x>0).sort((a,b)=>a-b),p=(a,k)=>a.length?+a[Math.min(a.length-1,Math.floor(a.length*k))].toFixed(1):0;
+  const js=F.map(x=>x[1]).sort((a,b)=>a-b),main=F.map(x=>x[2]).sort((a,b)=>a-b),avg=a=>+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1);
+  return {name,frames:F.length,fps:+(1000*d.length/d.reduce((a,b)=>a+b,0)).toFixed(1),delta:{p50:p(d,.5),p95:p(d,.95),max:p(d,1)},over34:d.filter(x=>x>34).length,over60:d.filter(x=>x>60).length,js:{avg:avg(js),p95:p(js,.95),max:p(js,1)},main:{avg:avg(main),p95:p(main,.95),max:p(main,1)},loafN:B.loafN,loaf:Math.round(B.loaf),cls:+B.cls.toFixed(4)};
+}
+function info(w){const c=document.createElement('canvas').getContext('webgl2');const e=c&&c.getExtension('WEBGL_debug_renderer_info');return {gl:c?(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'yes'):'none',surface:w.document.querySelector('.surface')?.className,cores:navigator.hardwareConcurrency,rm:matchMedia('(prefers-reduced-motion: reduce)').matches,dpr:devicePixelRatio}}
+(async()=>{
+ const vs=(q.get('v')||'before,after').split(',');
+ if(q.has('shot')){ // still comparison: scroll both to intro fraction (or px)
+   const k=+q.get('shot');const fs=[];for(const v of vs)fs.push(await mount(v));
+   const list=(q.get('at')||'').split(',').filter(Boolean);
+   await wait(+q.get('settle')||1500);
+   for(const f of fs){const w=f.contentWindow,intro=w.document.getElementById('landscape-intro');
+     const y=list.length?w.document.querySelector(list[0]).getBoundingClientRect().top+w.scrollY-(+list[1]||0):k*(intro.offsetHeight-H);
+     w.document.documentElement.style.scrollBehavior='auto';
+     if(q.get('ramp')){const n=20;for(let i=0;i<=n;i++){go(w,y*i/n);await wait(16)}}else go(w,y)}
+   await wait(+q.get('after')||250);out.textContent='ready';return}
+ const res=[];
+ for(const v of vs){const f=await mount(v),w=f.contentWindow;if(!res.length)res.push(info(w));await wait(1500);
+   const intro=w.document.getElementById('landscape-intro').offsetHeight,end=w.document.documentElement.scrollHeight-H,R=[];
+   R.push({v,intro,end,surface:w.document.querySelector('.surface')?.className});
+   R.push(await run(f,'hero->next slow',0,intro+H*.6,3000,t=>t));
+   R.push(await run(f,'next->hero back',intro+H*.6,0,1800,ease));
+   R.push(await run(f,'flick down page',0,end,3500,ease));
+   R.push(await run(f,'flick up page',end,0,3500,ease));
+   R.push(await run(f,'addressbar during scroll',0,intro,2000,t=>t,()=>{f.style.height=(H+90)+'px'}));
+   f.style.height=H+'px';
+   res.push(...R);f.remove();out.textContent=res.map(r=>JSON.stringify(r)).join('\n')+'\nrunning';await wait(300)}
+ out.textContent=res.map(r=>JSON.stringify(r)).join('\n')+'\nDONE';
+})();
+</script>
