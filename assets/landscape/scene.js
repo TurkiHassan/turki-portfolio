@@ -213,7 +213,8 @@ function drawBirds(lighting){
 function animate(now){
   // Once the reader is past the intro, a moving page is all they notice —
   // hold the painting still while they scroll and resume it once they stop.
-  if(window.landscapeScroll.progress>=1 && window.landscapeScroll.scrolling){
+  // Nightfall must be on the canvas first, or a fast flick would freeze daylight.
+  if(window.landscapeScroll.progress>=1 && nightMix===window.landscapeScroll.night && window.landscapeScroll.scrolling){
     frame=requestAnimationFrame(animate);return;
   }
   const interval=window.landscapeScroll.progress>=1 || reduced.matches?50:1000/45;
